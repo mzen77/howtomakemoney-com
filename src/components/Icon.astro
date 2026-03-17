@@ -1,0 +1,51 @@
+---
+interface Props {
+  name: string;
+  size?: number;
+  class?: string;
+}
+
+const { name, size = 24, class: className = '' } = Astro.props;
+
+const icons: Record<string, string> = {
+  clock: `<path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z" stroke="currentColor" stroke-width="1.5"/><path d="M12 8V12L14.5 14.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>`,
+  wallet: `<path d="M6 8H18V18C18 19.1046 17.1046 20 16 20H8C6.89543 20 6 19.1046 6 18V8Z" stroke="currentColor" stroke-width="1.5"/><path d="M6 8V6C6 4.89543 6.89543 4 8 4H16C17.1046 4 18 4.89543 18 6V8" stroke="currentColor" stroke-width="1.5"/><path d="M15 13C15 13.5523 14.5523 14 14 14C13.4477 14 13 13.5523 13 13C13 12.4477 13.4477 12 14 12C14.5523 12 15 12.4477 15 13Z" fill="currentColor"/>`,
+  star: `<path d="M12 3L14.09 8.26L20 9.27L15.55 13.14L16.91 19.02L12 16.27L7.09 19.02L8.45 13.14L4 9.27L9.91 8.26L12 3Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>`,
+  map: `<path d="M12 13.5C13.6569 13.5 15 12.1569 15 10.5C15 8.84315 13.6569 7.5 12 7.5C10.3431 7.5 9 8.84315 9 10.5C9 12.1569 10.3431 13.5 12 13.5Z" stroke="currentColor" stroke-width="1.5"/><path d="M12 2C7.58172 2 4 5.58172 4 10C4 14.4183 12 22 12 22C12 22 20 14.4183 20 10C20 5.58172 16.4183 2 12 2Z" stroke="currentColor" stroke-width="1.5"/>`,
+  laptop: `<path d="M3 6C3 4.89543 3.89543 4 5 4H19C20.1046 4 21 4.89543 21 6V15H3V6Z" stroke="currentColor" stroke-width="1.5"/><path d="M2 17.5H22" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M8 17.5V19H16V17.5" stroke="currentColor" stroke-width="1.5"/>`,
+  shop: `<path d="M3 21V10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M21 21V10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M3 21H21" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M4 10C4 10 4 7 4 5C4 3.89543 4.89543 3 6 3H18C19.1046 3 20 3.89543 20 5V10" stroke="currentColor" stroke-width="1.5"/><path d="M3 10C3 11.1046 3.89543 12 5 12C6.10457 12 7 11.1046 7 10" stroke="currentColor" stroke-width="1.5"/><path d="M7 10C7 11.1046 7.89543 12 9 12C10.1046 12 11 11.1046 11 10" stroke="currentColor" stroke-width="1.5"/><path d="M11 10C11 11.1046 11.8954 12 13 12C14.1046 12 15 11.1046 15 10" stroke="currentColor" stroke-width="1.5"/><path d="M15 10C15 11.1046 15.8954 12 17 12C18.1046 12 19 11.1046 19 10" stroke="currentColor" stroke-width="1.5"/><path d="M21 10C21 11.1046 20.1046 12 19 12" stroke="currentColor" stroke-width="1.5"/>`,
+  'arrow-right': `<path d="M4 12H20M20 12L14 6M20 12L14 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>`,
+  'arrow-down': `<path d="M12 4V20M12 20L6 14M12 20L18 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>`,
+  close: `<path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z" stroke="currentColor" stroke-width="1.5"/><path d="M15 9L9 15M9 9L15 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>`,
+  target: `<path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z" stroke="currentColor" stroke-width="1.5"/><path d="M12 18C15.3137 18 18 15.3137 18 12C18 8.68629 15.3137 6 12 6C8.68629 6 6 8.68629 6 12C6 15.3137 8.68629 18 12 18Z" stroke="currentColor" stroke-width="1.5"/><path d="M12 15C13.6569 15 15 13.6569 15 12C15 10.3431 13.6569 9 12 9C10.3431 9 9 10.3431 9 12C9 13.6569 10.3431 15 12 15Z" stroke="currentColor" stroke-width="1.5"/>`,
+  home: `<path d="M3 10.5L12 3L21 10.5V20C21 20.5523 20.5523 21 20 21H15V15H9V21H4C3.44772 21 3 20.5523 3 20V10.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>`,
+  scale: `<path d="M12 3V21" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M3 7L12 5L21 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 12C3 12 3 16 6 16C9 16 9 12 6 12Z" stroke="currentColor" stroke-width="1.5"/><path d="M3 7L6 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M18 12C15 12 15 16 18 16C21 16 21 12 18 12Z" stroke="currentColor" stroke-width="1.5"/><path d="M21 7L18 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>`,
+  checklist: `<path d="M4 5H20" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M4 10H20" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M4 15H20" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M4 20H14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>`,
+  'check-circle': `<path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z" stroke="currentColor" stroke-width="1.5"/><path d="M8 12L11 15L16 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>`,
+  hamburger: `<path d="M4 6H20M4 12H20M4 18H20" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>`,
+  x: `<path d="M18 6L6 18M6 6L18 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>`,
+  mail: `<path d="M4 6H20V18H4V6Z" stroke="currentColor" stroke-width="1.5"/><path d="M4 6L12 13L20 6" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>`,
+  send: `<path d="M22 2L11 13M22 2L15 22L11 13M22 2L2 9L11 13" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>`,
+  book: `<path d="M4 4.5C4 3.67157 4.67157 3 5.5 3H9.5C10.3284 3 11 3.67157 11 4.5V21L7.5 18.5L4 21V4.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M13 4.5C13 3.67157 13.6716 3 14.5 3H18.5C19.3284 3 20 3.67157 20 4.5V21L16.5 18.5L13 21V4.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>`,
+  search: `<path d="M11 19C15.4183 19 19 15.4183 19 11C19 6.58172 15.4183 3 11 3C6.58172 3 3 6.58172 3 11C3 15.4183 6.58172 19 11 19Z" stroke="currentColor" stroke-width="1.5"/><path d="M21 21L16.65 16.65" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>`,
+  user: `<path d="M12 11C14.2091 11 16 9.20914 16 7C16 4.79086 14.2091 3 12 3C9.79086 3 8 4.79086 8 7C8 9.20914 9.79086 11 12 11Z" stroke="currentColor" stroke-width="1.5"/><path d="M4 21C4 17.134 7.58172 14 12 14C16.4183 14 20 17.134 20 21" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>`,
+  info: `<path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z" stroke="currentColor" stroke-width="1.5"/><path d="M12 11V16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M12 8V8.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>`,
+  'chevron-down': `<path d="M6 9L12 15L18 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>`,
+  'chevron-right': `<path d="M9 6L15 12L9 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>`,
+  shield: `<path d="M12 3L4 7V12C4 16.4183 7.58172 21 12 21C16.4183 21 20 16.4183 20 12V7L12 3Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M9 12L11 14L15 10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>`,
+  filter: `<path d="M3 4H21L14 12V19L10 21V12L3 4Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>`,
+};
+
+const svgContent = icons[name] || icons['info'];
+---
+
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width={size}
+  height={size}
+  viewBox="0 0 24 24"
+  fill="none"
+  class={className}
+  aria-hidden="true"
+  set:html={svgContent}
+/>

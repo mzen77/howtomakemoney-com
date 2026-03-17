@@ -1,0 +1,574 @@
+{
+  "project": {
+    "domain": "howtomakemoney.com",
+    "brandName": "HowToMakeMoney.com",
+    "selectedIdea": "Quiz-driven personalized money-making pathway finder with long-form guides and transparent recommendation logic.",
+    "inferredBusinessModel": "content affiliate and lead generation with optional low-cost info products"
+  },
+  "source": {
+    "type": "uploaded-homepage-html",
+    "homepagePrimarySourceOfTruth": true,
+    "metadataInfluencedInterpretation": true,
+    "notes": "Visual system is derived primarily from the uploaded homepage structure, headings, utility-class cues, icon references, and inferred token candidates. Metadata was only used to clarify intent, trust posture, and content-site usage patterns without changing the homepage look and feel."
+  },
+  "visualIdentity": {
+    "overallFeel": [
+      "clean",
+      "trust-focused",
+      "practical",
+      "modern",
+      "approachable",
+      "content-forward"
+    ],
+    "styleCategory": "modern editorial lead-generation content site",
+    "polishLevel": "moderate-to-high",
+    "visualDensity": "balanced",
+    "mood": [
+      "honest",
+      "calm",
+      "helpful",
+      "structured",
+      "encouraging"
+    ],
+    "layoutFlexibility": "flexible-layout-preserve-visual-language"
+  },
+  "colors": {
+    "rawExtracted": [
+      "#FFFDF8",
+      "#111827",
+      "#06B6D4",
+      "#E0F7FA",
+      "#6B7280",
+      "#E5E7EB"
+    ],
+    "semanticTokens": {
+      "primary": "#06B6D4",
+      "secondary": "#E0F7FA",
+      "accent": "#06B6D4",
+      "background": "#FFFDF8",
+      "surface": "#FFFFFF",
+      "textPrimary": "#111827",
+      "textSecondary": "#6B7280",
+      "border": "#E5E7EB",
+      "muted": "#6B7280",
+      "neutral": "#F5F5F4"
+    },
+    "usageNotes": [
+      "Use the warm off-white canvas as the default page background to preserve the soft, non-harsh reading experience.",
+      "Use dark ink for primary text and high-contrast UI elements; reserve full dark-background treatment mainly for footer or emphasis bands.",
+      "Use cyan as the main accent for CTAs, links, active states, and lightweight highlights rather than flooding entire pages with strong color.",
+      "Use pale cyan tints for section washes and contextual emphasis, especially around guides, discovery, or assessment-related areas.",
+      "Keep borders and dividers subtle and neutral so content and calls to action remain the visual priority."
+    ]
+  },
+  "typography": {
+    "rawExtracted": [
+      "Plus Jakarta Sans",
+      "sans-serif"
+    ],
+    "fontPrimary": "Plus Jakarta Sans",
+    "fontSecondary": "Plus Jakarta Sans",
+    "headingTone": "bold, clear, contemporary, slightly rounded, high-legibility editorial sans",
+    "bodyTone": "neutral, readable, friendly, optimized for long-form guidance and UI clarity",
+    "usageNotes": [
+      "Preserve a strong size contrast between hero/headings and body copy to maintain the homepage's confident but approachable hierarchy.",
+      "Use semibold to bold weights for headings, key labels, and CTA text; keep body copy regular for comfortable scanning.",
+      "Maintain generous line spacing and moderate paragraph width on content pages to support long-form reading.",
+      "Do not introduce decorative serif or condensed display fonts that would shift the site's practical, trustworthy tone."
+    ]
+  },
+  "components": {
+    "button": "Rounded, clean, modern CTA button style with clear contrast, medium-to-bold label weight, and uncomplicated states. Primary buttons should feel decisive but not flashy.",
+    "card": "Simple content card with soft corners, light border or subtle separation, comfortable padding, and a clean editorial presentation suited to guides, categories, and criteria blocks.",
+    "formInput": "Minimal, legible input style with clear boundary, comfortable height, soft radius, and high readability. Form treatment should feel trustworthy and low-friction.",
+    "nav": "Straightforward top navigation with brand wordmark, anchor links, and one primary action. Desktop presentation should feel uncluttered; mobile version may use a lightweight menu trigger.",
+    "footer": "Dark inverted footer/CTA region combining email capture, utility links, and brand presence. It should feel grounded and high-contrast without becoming visually heavy.",
+    "cta": "Prominent but honest CTA presentation with clear action labels, practical value framing, and compact supporting context rather than hype-driven urgency styling.",
+    "sectionBlocks": "Alternating clean content sections using whitespace, occasional tinted backgrounds, explanatory subheads, icon-supported lists, and card grids to break up long reading flows."
+  },
+  "shapeLanguage": {
+    "borderRadius": "soft-medium; primarily rounded rectangles with pill usage for selective buttons or badges",
+    "cornerSoftness": "friendly and modern rather than sharp or overly playful",
+    "shadowStyle": "minimal-to-light; use subtle depth only where needed for separation",
+    "lineOutlineFeel": "clean, restrained, neutral, and unobtrusive",
+    "spacingRhythm": "generous vertical spacing with comfortable internal padding and clean section separation",
+    "contentDensity": "moderate; enough breathing room to support trust and comprehension",
+    "notes": [
+      "Favor spacing and background contrast over heavy shadow for hierarchy.",
+      "Keep card and input radius language consistent across pages and components.",
+      "Do not shift into glassmorphism, hard-edged enterprise styling, or overly bubbly startup UI shapes."
+    ]
+  },
+  "iconography": {
+    "style": "linear outline icons matching the Solar-style references in the homepage",
+    "weight": "light-to-regular",
+    "fillPreference": "outline-first with minimal or no filled icon mixing",
+    "consistencyRules": [
+      "Use one outline icon family across the site for feature lists, category labels, and UI affordances.",
+      "Maintain consistent stroke feel and corner treatment across all icons.",
+      "Use icons as supportive cues, not as large decorative illustrations.",
+      "Pair icons with short labels or concise explanatory text rather than standalone symbolic usage.",
+      "Keep icon color treatment simple: dark ink, muted tones, or brand cyan where emphasis is appropriate."
+    ],
+    "mixedStylesForbidden": true
+  },
+  "designSystem": {
+    "sourceOfTruth": "The uploaded homepage HTML and this BRAND.json file together define the visual system. Future pages must derive from these sources.",
+    "consistency": [
+      "Preserve the warm light canvas background and dark ink text pairing.",
+      "Preserve Plus Jakarta Sans as the sitewide typographic voice.",
+      "Preserve cyan as the primary accent and pale cyan as the main soft highlight wash.",
+      "Preserve the clean editorial spacing rhythm with generous vertical padding.",
+      "Preserve soft rounded corners across buttons, inputs, cards, and key containers.",
+      "Preserve the simple, trust-oriented card treatment and avoid ornamental styling.",
+      "Preserve outline icon treatment and lightweight visual support patterns.",
+      "Preserve the homepage's practical, honest, non-hype tone in all visual presentation."
+    ],
+    "flexibility": [
+      "Section order may change on interior pages to better support the page purpose.",
+      "Card counts, column counts, and grid density may adapt to content volume and viewport size.",
+      "CTA placement may be adjusted within a page as long as styling remains native to the homepage system.",
+      "Interior pages may use more text-forward layouts for long-form guides while retaining the same tokens and component language.",
+      "New sections may use existing tinted backgrounds, card patterns, list treatments, or CTA bands in different combinations.",
+      "Supporting visual emphasis may shift between cards, dividers, and section backgrounds as long as the overall feel remains calm and consistent."
+    ],
+    "componentReuse": [
+      "Reuse the hero spacing and heading hierarchy for major landing-page intros, even if the content structure changes.",
+      "Reuse the assessment/roadmap visual language for quizzes, comparison tools, and recommendation flows.",
+      "Reuse the guide-card pattern for article listings, related guides, and category archives.",
+      "Reuse the category-card pattern for topic hubs, method types, and browse pages.",
+      "Reuse the dark footer CTA treatment for email capture or action-plan prompts where relevant.",
+      "Reuse the icon-with-short-text pattern for methodology, process, and fit-factor explanation sections."
+    ],
+    "pageCreation": [
+      "Build every new page as if it belongs to the same site family as the uploaded homepage, not as a separate theme.",
+      "Use existing homepage patterns before creating any new visual treatment.",
+      "For guide pages, prioritize readability, hierarchy, and trust clarity over decorative layout complexity.",
+      "For quiz and results pages, use the same color, radius, typography, and icon language while allowing more functional layouts.",
+      "Any new module should feel like a natural extension of the homepage rather than a visual experiment."
+    ],
+    "responsiveRules": [
+      "Preserve readable heading wraps and avoid oversized hero text that causes awkward mobile line breaks.",
+      "Collapse multi-column card sections cleanly to one column or two balanced columns depending on viewport width.",
+      "Maintain comfortable tap targets and spacing for nav, CTA buttons, and form fields on mobile.",
+      "Keep text blocks at readable widths; avoid excessively wide lines on desktop and cramped text on small screens.",
+      "Ensure tinted section backgrounds and dark footer sections retain sufficient contrast for all text.",
+      "Prevent card content mismatch in height from creating broken-looking grids where a simpler stacked layout would read better.",
+      "Keep primary action paths visible without requiring dense above-the-fold stacking on smaller screens."
+    ],
+    "templateModification": [
+      "It is acceptable to add new sections when required by the spec, provided they use existing visual patterns.",
+      "It is acceptable to remove irrelevant placeholder sections from the template if they do not fit the project.",
+      "It is acceptable to restructure interior page layouts for better content clarity or tool usability.",
+      "It is not acceptable to replace the existing visual system with an unrelated design direction.",
+      "It is not acceptable to swap the homepage's calm editorial style for aggressive marketing visuals.",
+      "It is not acceptable to introduce decorative complexity that exceeds the current polish and restraint level."
+    ],
+    "antiRules": [
+      "Do not redesign the site from scratch.",
+      "Do not introduce a new color system unrelated to the homepage palette.",
+      "Do not replace the primary font without a compelling technical reason.",
+      "Do not mix illustration-heavy brand language with the current clean editorial UI unless clearly derived from existing patterns.",
+      "Do not use heavy shadows, glossy effects, or loud gradients that overpower content.",
+      "Do not add fake trust badges, fake platform logos, or fabricated proof elements.",
+      "Do not turn content pages into ad-like landing pages with cluttered CTA stacking.",
+      "Do not downgrade the clean, trustworthy polish level with generic blog-theme styling."
+    ],
+    "businessModelHint": "Content affiliate sites should prioritize scanability, honest comparison clarity, guide readability, and low-friction email capture."
+  },
+  "media": {
+    "purpose": "Support trust, comprehension, practical guidance, and scan speed without overselling outcomes.",
+    "styleRules": [
+      "All media must align with this BRAND.json and the uploaded homepage's clean editorial visual language.",
+      "Maintain a practical, realistic tone; visuals should clarify money-making contexts rather than glamorize wealth.",
+      "Prefer media that illustrates real work modes, environments, tools, or categories relevant to guides and assessment outputs.",
+      "Keep color temperature and finishing natural-to-clean, avoiding extreme contrast or artificial cinematic grading.",
+      "Use media sparingly and purposefully so long-form content remains readable and not visually noisy.",
+      "Do not mix unrelated visual languages such as playful cartoons, glossy finance ads, and gritty documentary imagery on the same site."
+    ],
+    "logoFavicon": {
+      "type": "wordmark",
+      "complexity": "simple",
+      "styleDirection": "clean text-led identity with optional subtle cyan accent treatment and straightforward favicon symbol derived from initials or directional motif",
+      "notes": "Brand presentation should feel informational and trustworthy, not luxury-finance or get-rich-quick. A simple wordmark is more aligned with the domain-led brand."
+    },
+    "placeholderPolicy": {
+      "allowed": [
+        "abstract branded gradient backgrounds",
+        "simple icon placeholders",
+        "neutral category placeholders",
+        "non-deceptive decorative blocks for optional article thumbnails"
+      ],
+      "forbidden": [
+        "fake dashboards",
+        "fake testimonial headshots",
+        "fake company logos",
+        "fake earnings screenshots",
+        "fake social proof graphics",
+        "placeholder people implying real users or staff"
+      ],
+      "launchRule": "All placeholders must be replaced or removed before launch"
+    },
+    "altTextRules": "Alt text should describe the actual visible subject and its purpose in context, not repeat adjacent headings or stuff keywords. Decorative assets should use empty alt text. Informational images should describe concrete details that help the user understand the content.",
+    "formatRules": {
+      "preferred": [
+        "webp",
+        "svg"
+      ],
+      "fallback": [
+        "png",
+        "jpg"
+      ],
+      "optimizationNotes": "Use SVG for logos, simple icons, and flat graphical assets. Use compressed WebP for photos or textured supporting visuals. Keep OG images crisp and legible at social preview sizes."
+    },
+    "whatToAvoid": [
+      "cheesy stock photos of people celebrating money",
+      "luxury imagery implying unrealistic wealth",
+      "fake work-from-beach laptop scenes",
+      "generic fintech dashboard mockups unrelated to site content",
+      "mismatched illustration styles across sections",
+      "decorative clutter that competes with reading flow",
+      "overly corporate team photography for a guide-driven site",
+      "dark aggressive trading-style visuals",
+      "clickbait money graphics such as raining cash or gold bars",
+      "imagery that suggests guarantees or exaggerated outcomes"
+    ]
+  },
+  "assets": [
+    {
+      "id": "logo-wordmark",
+      "type": "logo-concept",
+      "required": true,
+      "priority": 1,
+      "pageTargets": [
+        "sitewide.header",
+        "sitewide.footer"
+      ],
+      "path": "/public/brand/logo-wordmark.svg",
+      "format": "svg",
+      "aspectRatio": "4:1",
+      "generationMode": "derive-from-brand",
+      "prompt": "Simple wordmark for HowToMakeMoney.com using clean modern sans styling aligned with Plus Jakarta Sans tone, trustworthy editorial feel, optional restrained cyan accent, no hype or luxury-finance cues.",
+      "avoid": [
+        "currency explosions",
+        "3d effects",
+        "crypto aesthetics",
+        "gold gradients",
+        "mascot logos"
+      ],
+      "alt": "HowToMakeMoney.com wordmark",
+      "fallback": "use-branded-background",
+      "launchRequirement": "required-before-launch"
+    },
+    {
+      "id": "favicon-concept",
+      "type": "favicon-concept",
+      "required": true,
+      "priority": 1,
+      "pageTargets": [
+        "sitewide.browser"
+      ],
+      "path": "/public/brand/favicon.svg",
+      "format": "svg",
+      "aspectRatio": "1:1",
+      "generationMode": "derive-from-brand",
+      "prompt": "Minimal favicon derived from the site wordmark, preferably an H or HTMM monogram or a subtle path/directional motif in dark ink and cyan, optimized for small-size clarity.",
+      "avoid": [
+        "tiny text-heavy favicon",
+        "complex badges",
+        "coins",
+        "dollar signs",
+        "emoji style"
+      ],
+      "alt": "",
+      "fallback": "use-generic-fallback",
+      "launchRequirement": "required-before-launch"
+    },
+    {
+      "id": "hero-main",
+      "type": "hero-image",
+      "required": false,
+      "priority": 3,
+      "pageTargets": [
+        "home.hero"
+      ],
+      "path": "/public/images/hero-main.webp",
+      "format": "webp",
+      "aspectRatio": "16:9",
+      "generationMode": "defer",
+      "prompt": "Optional supporting hero visual showing a practical planning context such as notebook, laptop, checklist, calendar, and budgeting notes that suggest choosing among income paths. Clean natural lighting, realistic, uncluttered, not aspirational wealth imagery.",
+      "avoid": [
+        "money stacks",
+        "celebration poses",
+        "fake dashboards",
+        "luxury office",
+        "overly busy desk"
+      ],
+      "alt": "Planning tools and notes used to compare practical ways to earn income",
+      "fallback": "use-branded-background",
+      "launchRequirement": "can-defer"
+    },
+    {
+      "id": "assessment-process-graphic",
+      "type": "supporting-image",
+      "required": false,
+      "priority": 3,
+      "pageTargets": [
+        "home.quiz",
+        "assessment.intro"
+      ],
+      "path": "/public/images/assessment-process-graphic.svg",
+      "format": "svg",
+      "aspectRatio": "4:3",
+      "generationMode": "ai-generate",
+      "prompt": "Simple branded editorial infographic showing a step-by-step pathway: inputs like time, skills, capital, and location flow into a personalized shortlist and action plan. Use clean line icons, soft cyan highlights, warm off-white background, dark ink text style, minimal complexity.",
+      "avoid": [
+        "dense dashboard",
+        "3d illustration",
+        "cartoon characters",
+        "neon colors",
+        "financial hype"
+      ],
+      "alt": "Diagram showing how user inputs are matched to personalized money-making recommendations",
+      "fallback": "omit",
+      "launchRequirement": "optional"
+    },
+    {
+      "id": "guide-thumbnails",
+      "type": "thumbnail",
+      "required": false,
+      "priority": 4,
+      "pageTargets": [
+        "home.guides",
+        "guides.index",
+        "guides.related"
+      ],
+      "path": "/public/images/guides/",
+      "format": "webp",
+      "aspectRatio": "16:9",
+      "generationMode": "defer",
+      "prompt": "Use lightweight category-relevant thumbnails for guides when truly helpful. Prefer realistic environments tied to guide topics such as local service work, remote work setups, planning materials, or side-hustle tools. Consistent natural light and restrained palette.",
+      "avoid": [
+        "clickbait arrows",
+        "cash piles",
+        "fake earnings screenshots",
+        "over-processed stock"
+      ],
+      "alt": "Guide topic thumbnail",
+      "fallback": "use-branded-background",
+      "launchRequirement": "can-defer"
+    },
+    {
+      "id": "category-icons",
+      "type": "icon-group",
+      "required": true,
+      "priority": 2,
+      "pageTargets": [
+        "home.categories",
+        "categories.index",
+        "sitewide.feature-lists"
+      ],
+      "path": "/public/icons/category-icons.svg",
+      "format": "svg",
+      "aspectRatio": "variable",
+      "generationMode": "source-manually",
+      "prompt": "Curated grouped outline icons for remote work, local work, planning, skills, time, capital, location, and evaluation. Must match the homepage's Solar-style linear icon language.",
+      "avoid": [
+        "filled icon sets",
+        "mixed packs",
+        "hand-drawn icons",
+        "emoji icons"
+      ],
+      "alt": "",
+      "fallback": "omit",
+      "launchRequirement": "required-before-launch"
+    },
+    {
+      "id": "methodology-graphic",
+      "type": "supporting-image",
+      "required": false,
+      "priority": 3,
+      "pageTargets": [
+        "methodology.hero",
+        "methodology.sections"
+      ],
+      "path": "/public/images/methodology-graphic.svg",
+      "format": "svg",
+      "aspectRatio": "16:9",
+      "generationMode": "ai-generate",
+      "prompt": "Editorial-style explanatory graphic showing transparent evaluation criteria for income methods: time, capital, skills, risk, and location. Clean structured layout, line icons, subtle cyan emphasis, trustworthy and non-promotional.",
+      "avoid": [
+        "scientific complexity",
+        "fake scoring dashboards",
+        "corporate infographic clutter",
+        "glossy charts"
+      ],
+      "alt": "Visual summary of the criteria used to evaluate money-making methods",
+      "fallback": "omit",
+      "launchRequirement": "optional"
+    },
+    {
+      "id": "results-illustration",
+      "type": "supporting-image",
+      "required": false,
+      "priority": 4,
+      "pageTargets": [
+        "assessment.results"
+      ],
+      "path": "/public/images/results-illustration.svg",
+      "format": "svg",
+      "aspectRatio": "4:3",
+      "generationMode": "ai-generate",
+      "prompt": "Simple abstract editorial illustration representing a personalized shortlist of paths without depicting fake earnings or fake app UI. Use cards, directional markers, checklists, and icons in the site's cyan, ink, and canvas palette.",
+      "avoid": [
+        "realistic people avatars",
+        "income promises",
+        "dashboard realism",
+        "neon accents"
+      ],
+      "alt": "Illustration representing a personalized shortlist of money-making options",
+      "fallback": "omit",
+      "launchRequirement": "can-defer"
+    },
+    {
+      "id": "newsletter-cta-background",
+      "type": "supporting-image",
+      "required": false,
+      "priority": 4,
+      "pageTargets": [
+        "home.newsletter",
+        "sitewide.email-cta"
+      ],
+      "path": "/public/images/newsletter-cta-background.svg",
+      "format": "svg",
+      "aspectRatio": "16:9",
+      "generationMode": "ai-generate",
+      "prompt": "Subtle abstract background for dark CTA sections using soft geometric directional forms or checklist/path motifs. Low-contrast, minimal, brand-aligned, designed not to interfere with text legibility.",
+      "avoid": [
+        "busy pattern",
+        "high contrast lines",
+        "finance gimmicks",
+        "glowing effects"
+      ],
+      "alt": "",
+      "fallback": "use-branded-background",
+      "launchRequirement": "optional"
+    },
+    {
+      "id": "og-image",
+      "type": "og-image",
+      "required": true,
+      "priority": 1,
+      "pageTargets": [
+        "sitewide.og"
+      ],
+      "path": "/public/brand/og-image.png",
+      "format": "png",
+      "aspectRatio": "1200:630",
+      "generationMode": "derive-from-brand",
+      "prompt": "Social sharing image for HowToMakeMoney.com with clean editorial layout, strong headline area, simple wordmark, and subtle cyan accent. Should communicate practical personalized income guidance, not hype or wealth promises.",
+      "avoid": [
+        "stock people collage",
+        "cash imagery",
+        "tiny text",
+        "dark trading aesthetic",
+        "sensational claims"
+      ],
+      "alt": "HowToMakeMoney.com social sharing image",
+      "fallback": "use-generic-fallback",
+      "launchRequirement": "required-before-launch"
+    },
+    {
+      "id": "default-guide-cover",
+      "type": "supporting-image",
+      "required": false,
+      "priority": 4,
+      "pageTargets": [
+        "guides.template",
+        "guides.index"
+      ],
+      "path": "/public/images/default-guide-cover.svg",
+      "format": "svg",
+      "aspectRatio": "16:9",
+      "generationMode": "derive-from-brand",
+      "prompt": "Reusable branded cover background for guides using simple editorial geometry, subtle directional motifs, and restrained cyan-on-canvas treatment with optional dark ink overlays.",
+      "avoid": [
+        "busy textures",
+        "literal cash symbols",
+        "heavy gradients",
+        "stock-photo dependence"
+      ],
+      "alt": "",
+      "fallback": "use-branded-background",
+      "launchRequirement": "can-defer"
+    }
+  ],
+  "trustRules": {
+    "noFakeLogos": true,
+    "noFakeTestimonials": true,
+    "noFakeStats": true,
+    "noFakeMediaMentions": true,
+    "noFakeAwards": true,
+    "noDeceptiveProofStyling": true,
+    "noOverhypedVisualClaims": true,
+    "preferOmissionOverFabrication": true
+  },
+  "rules": {
+    "preserveLookAndFeel": true,
+    "preserveTemplateStyling": true,
+    "allowLayoutAdaptation": true,
+    "doNotInventNewPalette": true,
+    "doNotReplaceFontsWithoutReason": true,
+    "doNotDowngradePolishLevel": true,
+    "doNotChangeBrandMood": true,
+    "doNotMixVisualSystems": true
+  },
+  "assetGenerationHints": {
+    "visualKeywords": [
+      "editorial",
+      "practical",
+      "clear",
+      "trustworthy",
+      "modern",
+      "structured",
+      "calm",
+      "approachable",
+      "minimal",
+      "content-first"
+    ],
+    "moodDescriptors": [
+      "honest",
+      "encouraging",
+      "grounded",
+      "helpful",
+      "organized",
+      "non-hype"
+    ],
+    "preferredCompositions": [
+      "clean desk or planning scenes with breathing room",
+      "simple process diagrams with clear left-to-right flow",
+      "single-subject category visuals without clutter",
+      "card-like modular layouts echoing the site UI",
+      "subtle abstract backgrounds with directional or checklist motifs",
+      "realistic work environments that suggest specific earning methods"
+    ],
+    "negativeTerms": [
+      "get rich quick",
+      "luxury lifestyle",
+      "raining money",
+      "trader aesthetic",
+      "fake screenshot",
+      "corporate stock team",
+      "overdesigned fintech",
+      "cartoon mascot",
+      "neon gradient hype",
+      "exaggerated success"
+    ],
+    "aspectRatioHints": {
+      "hero": "16:9",
+      "og": "1200:630",
+      "listingThumb": "16:9",
+      "categoryBanner": "3:1"
+    }
+  }
+}

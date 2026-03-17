@@ -1,0 +1,143 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icon from '../../components/Icon.astro';
+---
+
+<BaseLayout title="Assessment" description="Find the money-making paths that fit you best. Answer a few practical questions and get personalized recommendations.">
+  <section class="pt-32 md:pt-40 pb-16 md:pb-24 px-6 text-center">
+    <div class="max-w-3xl mx-auto space-y-6">
+      <h1 class="font-sans font-medium text-4xl md:text-6xl text-ink tracking-tight">Find the money-making paths that fit you best</h1>
+      <p class="font-serif text-xl md:text-2xl text-ink/70 leading-relaxed max-w-2xl mx-auto">The assessment helps you cut through generic advice and focus on options that match your time, budget, skills, location, and preferences. It takes only a few minutes.</p>
+    </div>
+  </section>
+
+  <section class="px-6 pb-12">
+    <div class="max-w-2xl mx-auto grid sm:grid-cols-2 gap-4">
+      {[
+        { icon: "clock", text: "Short, practical questions only" },
+        { icon: "target", text: "Recommendations based on fit, not hype" },
+        { icon: "laptop", text: "Includes both online and offline options" },
+        { icon: "book", text: "Results link directly to deeper guides" },
+      ].map(item => (
+        <div class="flex items-start gap-3 bg-white/80 border border-ink/5 rounded-xl p-4">
+          <Icon name={item.icon} size={20} class="text-coral shrink-0 mt-0.5" />
+          <span class="font-sans text-sm text-ink/70">{item.text}</span>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="px-6 pb-24 md:pb-32">
+    <div id="assessment-root" class="max-w-2xl mx-auto">
+      <!-- Assessment Quiz rendered here -->
+    </div>
+  </section>
+
+  <section class="px-6 pb-8">
+    <div class="max-w-2xl mx-auto">
+      <p class="font-sans text-xs text-ink/40 text-center">No earnings guarantees. Results are informational and meant to help you explore realistic options.</p>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const questions = [
+    { id: 'hours', label: 'How many hours per week can you dedicate?', options: [
+      { value: 'under_5', label: 'Under 5 hours' }, { value: '5_to_10', label: '5-10 hours' },
+      { value: '10_to_20', label: '10-20 hours' }, { value: '20_to_40', label: '20-40 hours' },
+      { value: '40_plus', label: '40+ hours' }
+    ]},
+    { id: 'capital', label: 'How much can you invest to start?', options: [
+      { value: 'none', label: 'Nothing / $0' }, { value: 'under_100', label: 'Under $100' },
+      { value: '100_to_500', label: '$100-$500' }, { value: '500_plus', label: '$500+' }
+    ]},
+    { id: 'skill', label: 'How would you rate your professional skills?', options: [
+      { value: 'beginner', label: 'Beginner — still developing' },
+      { value: 'intermediate', label: 'Intermediate — solid in at least one area' },
+      { value: 'advanced', label: 'Advanced — deep expertise in my field' }
+    ]},
+    { id: 'format', label: 'What work format do you prefer?', options: [
+      { value: 'online', label: 'Online / Remote' }, { value: 'offline', label: 'Offline / In-person' },
+      { value: 'hybrid', label: 'Mix of both' }, { value: 'no_preference', label: 'No preference' }
+    ]},
+    { id: 'location', label: 'Where do you live?', options: [
+      { value: 'anywhere', label: 'Major city / anywhere' }, { value: 'urban', label: 'Urban area' },
+      { value: 'suburban', label: 'Suburban area' }, { value: 'small_town', label: 'Small town' },
+      { value: 'rural', label: 'Rural area' }
+    ]},
+    { id: 'physical', label: 'How much physical activity are you comfortable with?', options: [
+      { value: 'low', label: 'Low — desk/computer work preferred' },
+      { value: 'moderate', label: 'Moderate — some physical work is fine' },
+      { value: 'high', label: 'High — active/physical work is welcome' }
+    ]},
+    { id: 'risk', label: 'What is your risk tolerance?', options: [
+      { value: 'low', label: 'Low — prefer predictable, steady paths' },
+      { value: 'medium', label: 'Medium — okay with some uncertainty' },
+      { value: 'high', label: 'High — comfortable with significant risk' }
+    ]},
+    { id: 'income', label: 'What is your income goal?', options: [
+      { value: 'side_income', label: 'Side income — extra cash' },
+      { value: 'part_time', label: 'Part-time — meaningful supplement' },
+      { value: 'full_time_path', label: 'Full-time path — replace or build primary income' }
+    ]}
+  ];
+
+  let currentStep = 0;
+  const answers: Record<string, string> = {};
+  const root = document.getElementById('assessment-root')!;
+
+  function render() {
+    if (currentStep >= questions.length) {
+      localStorage.setItem('htmm_assessment', JSON.stringify(answers));
+      window.location.href = '/assessment/results';
+      return;
+    }
+
+    const q = questions[currentStep];
+    const progress = ((currentStep) / questions.length * 100).toFixed(0);
+
+    root.innerHTML = `
+      <div class="bg-white/80 backdrop-blur-sm border border-ink/5 rounded-3xl p-8 md:p-12">
+        <div class="mb-8">
+          <div class="flex justify-between items-center mb-2">
+            <span class="font-sans text-sm text-ink/50">Question ${currentStep + 1} of ${questions.length}</span>
+            <span class="font-sans text-sm text-ink/50">${progress}%</span>
+          </div>
+          <div class="w-full bg-ink/5 rounded-full h-2">
+            <div class="bg-coral h-2 rounded-full transition-all duration-500" style="width: ${progress}%"></div>
+          </div>
+        </div>
+        <h2 class="font-sans font-medium text-2xl text-ink mb-8">${q.label}</h2>
+        <div class="space-y-3">
+          ${q.options.map(opt => `
+            <button data-value="${opt.value}" class="option-btn w-full text-left p-4 rounded-xl border border-ink/10 font-sans text-ink/80 hover:border-coral/30 hover:bg-vanilla/30 transition-all">
+              ${opt.label}
+            </button>
+          `).join('')}
+        </div>
+        ${currentStep > 0 ? `<button id="back-btn" class="mt-6 font-sans text-sm text-ink/50 hover:text-coral transition-colors">← Back</button>` : ''}
+      </div>
+    `;
+
+    root.querySelectorAll('.option-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        answers[q.id] = (btn as HTMLElement).dataset.value!;
+        currentStep++;
+        render();
+      });
+    });
+
+    const backBtn = root.querySelector('#back-btn');
+    if (backBtn) {
+      backBtn.addEventListener('click', () => { currentStep--; render(); });
+    }
+  }
+
+  // Check for existing answers
+  const saved = localStorage.getItem('htmm_assessment');
+  if (saved) {
+    try { Object.assign(answers, JSON.parse(saved)); } catch {}
+  }
+
+  render();
+</script>

@@ -1,0 +1,31 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  title: string;
+  slug: string;
+  excerpt: string;
+  icon?: string;
+  readTime?: number;
+}
+
+const { title, slug, excerpt, icon = 'book', readTime } = Astro.props;
+---
+
+<a href={`/guides/${slug}`} class="backdrop-blur-lg p-10 rounded-3xl shadow-sm border flex flex-col justify-between bg-white/80 border-white/80 hover:-translate-y-1 transition-transform group">
+  <div class="mb-8">
+    <div class="w-14 h-14 rounded-2xl bg-cyan/20 flex items-center justify-center mb-6 text-ink group-hover:bg-cyan/40 transition-colors">
+      <Icon name={icon} size={28} />
+    </div>
+    <h3 class="font-sans font-medium text-2xl text-ink mb-3 leading-snug">{title}</h3>
+    <p class="font-serif text-lg leading-relaxed text-ink/80">{excerpt}</p>
+  </div>
+  <div class="flex items-center justify-between">
+    <div class="flex items-center gap-2 text-coral font-sans font-medium text-sm tracking-wide uppercase">
+      Read Guide <Icon name="arrow-right" size={16} />
+    </div>
+    {readTime && (
+      <span class="text-ink/40 font-sans text-sm">{readTime} min read</span>
+    )}
+  </div>
+</a>

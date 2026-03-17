@@ -1,0 +1,61 @@
+---
+import Icon from './Icon.astro';
+---
+
+<nav id="main-nav" class="fixed z-50 transition-all duration-300 md:px-12 flex w-full pt-6 pr-6 pb-6 pl-6 top-0 left-0 backdrop-blur-md items-center justify-between bg-white/50 border-b border-white/40">
+  <a href="/" class="md:text-2xl text-ink hover:opacity-80 transition-opacity text-xl font-semibold tracking-tight font-sans">
+    howtomakemoney<span class="text-coral">.com</span>
+  </a>
+
+  <div class="hidden md:flex gap-8 text-sm font-medium tracking-wide items-center">
+    <a href="/methodology" class="text-ink/80 hover:text-coral transition-colors">How It Works</a>
+    <a href="/guides" class="text-ink/80 hover:text-coral transition-colors">Guides</a>
+    <a href="/categories" class="text-ink/80 hover:text-coral transition-colors">Categories</a>
+    <a href="/assessment" class="px-5 py-2.5 rounded-full border border-ink/10 hover:border-coral/30 hover:text-coral transition-all bg-white/80 hover:bg-white shadow-sm">Take Assessment</a>
+  </div>
+
+  <!-- Mobile Menu Button -->
+  <button id="mobile-menu-toggle" class="md:hidden text-ink" aria-label="Toggle menu">
+    <span id="menu-open-icon">
+      <Icon name="hamburger" size={32} />
+    </span>
+    <span id="menu-close-icon" class="hidden">
+      <Icon name="x" size={32} />
+    </span>
+  </button>
+</nav>
+
+<!-- Mobile Menu -->
+<div id="mobile-menu" class="fixed inset-0 z-40 bg-canvas/95 backdrop-blur-lg hidden pt-24">
+  <div class="flex flex-col items-center gap-8 text-xl font-medium font-sans">
+    <a href="/methodology" class="text-ink/80 hover:text-coral transition-colors">How It Works</a>
+    <a href="/guides" class="text-ink/80 hover:text-coral transition-colors">Guides</a>
+    <a href="/categories" class="text-ink/80 hover:text-coral transition-colors">Categories</a>
+    <a href="/assessment" class="mt-4 px-8 py-3 rounded-full bg-coral text-white font-medium shadow-lg shadow-coral/20 hover:shadow-xl transition-all">Take Assessment</a>
+  </div>
+</div>
+
+<script>
+  const toggle = document.getElementById('mobile-menu-toggle');
+  const menu = document.getElementById('mobile-menu');
+  const openIcon = document.getElementById('menu-open-icon');
+  const closeIcon = document.getElementById('menu-close-icon');
+
+  toggle?.addEventListener('click', () => {
+    const isHidden = menu?.classList.contains('hidden');
+    menu?.classList.toggle('hidden');
+    openIcon?.classList.toggle('hidden');
+    closeIcon?.classList.toggle('hidden');
+    document.body.style.overflow = isHidden ? 'hidden' : '';
+  });
+
+  // Close mobile menu on link click
+  menu?.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      menu?.classList.add('hidden');
+      openIcon?.classList.remove('hidden');
+      closeIcon?.classList.add('hidden');
+      document.body.style.overflow = '';
+    });
+  });
+</script>

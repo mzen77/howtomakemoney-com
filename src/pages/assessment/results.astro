@@ -1,0 +1,146 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icon from '../../components/Icon.astro';
+import { getAllMethods, getAllGuides } from '../../lib/content';
+
+const allMethods = getAllMethods();
+const allGuides = getAllGuides();
+---
+
+<BaseLayout title="Your Results" description="Your personalized money-making recommendations based on the assessment." noindex={true}>
+  <section class="pt-32 md:pt-40 pb-8 px-6 text-center">
+    <div class="max-w-3xl mx-auto space-y-4">
+      <h1 class="font-sans font-medium text-4xl md:text-5xl text-ink tracking-tight">Your best-fit income paths</h1>
+      <p class="font-serif text-xl text-ink/70 leading-relaxed">Based on your answers, these methods appear to be the strongest matches. Review the reasoning, then open the guide that seems most realistic for your situation.</p>
+    </div>
+  </section>
+
+  <section class="px-6 pb-24 md:pb-32">
+    <div class="max-w-3xl mx-auto">
+      <div id="results-container">
+        <div class="text-center py-16">
+          <p class="font-serif text-xl text-ink/60">Loading your results...</p>
+        </div>
+      </div>
+
+      <div class="mt-12 p-6 bg-neutral rounded-2xl border border-ink/5">
+        <p class="font-sans text-sm text-ink/60 leading-relaxed">
+          <strong>Important:</strong> These recommendations are informational only. They are not guarantees of earnings or suitability. Income outcomes vary based on effort, market conditions, experience, location, and many other factors.
+        </p>
+      </div>
+
+      <div class="mt-12 text-center space-y-4">
+        <div class="bg-white/80 border border-ink/5 rounded-3xl p-10">
+          <h3 class="font-sans font-medium text-2xl text-ink mb-4">Get your custom action plan</h3>
+          <p class="font-serif text-ink/70 mb-6">Join the email list for a tailored action plan based on your results.</p>
+          <form class="max-w-sm mx-auto flex flex-col sm:flex-row gap-3">
+            <input type="email" placeholder="Your email" class="flex-1 border border-ink/10 rounded-full px-5 py-3 text-ink font-sans focus:outline-none focus:ring-2 focus:ring-coral" />
+            <button type="submit" class="bg-coral px-6 py-3 rounded-full font-sans font-medium text-white hover:bg-coral/90 transition-colors whitespace-nowrap">Get My Plan</button>
+          </form>
+        </div>
+        <a href="/assessment" class="inline-block font-sans text-sm text-ink/50 hover:text-coral transition-colors">Retake the assessment</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script define:vars={{ allMethods, allGuides }}>
+  function scoreMethod(method, answers) {
+    let score = 0;
+    const reasons = [];
+
+    // Capital match
+    const capitalRank = { none: 0, under_100: 1, '100_to_500': 2, '500_plus': 3 };
+    const userCapital = capitalRank[answers.capital] ?? 2;
+    const methodCost = capitalRank[method.startupCost] ?? 2;
+    if (methodCost <= userCapital) { score += 3; reasons.push('Fits your starting budget'); }
+
+    // Skill match
+    if (method.skillLevel === answers.skill) { score += 3; reasons.push('Matches your skill level'); }
+    else if (method.skillLevel === 'beginner') { score += 1; reasons.push('Beginner-friendly'); }
+
+    // Format match
+    if (answers.format === 'no_preference' || method.format === answers.format || method.format === 'hybrid') {
+      score += 2; reasons.push('Compatible work format');
+    }
+
+    // Location match
+    const ruralTypes = ['small_town', 'rural'];
+    if (method.locationFlexibility === 'anywhere') { score += 2; reasons.push('Works from anywhere'); }
+    else if (ruralTypes.includes(answers.location) && method.locationFlexibility === 'local_market_needed') {
+      score += 1; reasons.push('Can work in your area with local demand');
+    } else if (!ruralTypes.includes(answers.location)) { score += 1; }
+
+    // Physical demand
+    const physicalRank = { low: 0, moderate: 1, high: 2 };
+    if ((physicalRank[method.physicalDemand] ?? 0) <= (physicalRank[answers.physical] ?? 1)) {
+      score += 1; reasons.push('Comfortable physical demand');
+    }
+
+    // Risk match
+    if (method.riskLevel === answers.risk) { score += 2; reasons.push('Aligns with your risk tolerance'); }
+    else if (method.riskLevel === 'low') { score += 1; }
+
+    // Income type
+    if (method.incomeType === answers.income) { score += 3; reasons.push('Matches your income goal'); }
+
+    // Time to income bonus for tight schedules
+    const hoursRank = { under_5: 0, '5_to_10': 1, '10_to_20': 2, '20_to_40': 3, '40_plus': 4 };
+    if ((hoursRank[answers.hours] ?? 2) <= 1 && (method.timeToFirstIncome === 'same_week' || method.timeToFirstIncome === 'within_month')) {
+      score += 1; reasons.push('Quick to start earning');
+    }
+
+    return { ...method, score, reasons };
+  }
+
+  const saved = localStorage.getItem('htmm_assessment');
+  const container = document.getElementById('results-container');
+
+  if (!saved) {
+    container.innerHTML = `
+      <div class="text-center py-16 bg-white/80 border border-ink/5 rounded-3xl p-10">
+        <p class="font-serif text-xl text-ink/70 mb-6">No assessment answers found. Take the assessment first to see your results.</p>
+        <a href="/assessment" class="bg-coral inline-block font-sans font-medium px-8 py-4 rounded-full text-white shadow-lg shadow-coral/20">Start the Assessment</a>
+      </div>`;
+  } else {
+    const answers = JSON.parse(saved);
+    const scored = allMethods.map(m => scoreMethod(m, answers)).sort((a, b) => b.score - a.score);
+    const topResults = scored.slice(0, 5);
+
+    container.innerHTML = topResults.map((method, i) => {
+      const guide = allGuides.find(g => g.slug === method.relatedGuide);
+      return `
+        <div class="bg-white/80 border border-ink/5 rounded-3xl p-8 mb-6">
+          <div class="flex items-start justify-between mb-4">
+            <div>
+              <span class="font-sans text-sm text-coral font-medium">#${i + 1} Match</span>
+              <h3 class="font-sans font-medium text-2xl text-ink mt-1">${method.title}</h3>
+            </div>
+            <span class="px-3 py-1 bg-vanilla rounded-full text-xs font-sans text-ink/60">${method.format}</span>
+          </div>
+          <p class="font-serif text-ink/70 mb-4">${method.summary}</p>
+
+          <div class="mb-4">
+            <h4 class="font-sans font-medium text-sm text-ink/60 mb-2 uppercase tracking-wider">Why this matches</h4>
+            <div class="flex flex-wrap gap-2">
+              ${method.reasons.map(r => `<span class="px-3 py-1 bg-vanilla/60 border border-cyan/20 rounded-full text-xs font-sans text-ink/70">${r}</span>`).join('')}
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-4 text-xs font-sans text-ink/50 mb-4">
+            <span>Skill: ${method.skillLevel}</span>
+            <span>Cost: ${(method.startupCost || '').replace(/_/g, ' ')}</span>
+            <span>Risk: ${method.riskLevel}</span>
+            <span>Income: ${(method.incomeType || '').replace(/_/g, ' ')}</span>
+          </div>
+
+          ${guide ? `<a href="/guides/${guide.slug}" class="inline-flex items-center gap-2 font-sans font-medium text-coral text-sm hover:underline">Read the guide →</a>` : ''}
+        </div>
+      `;
+    }).join('');
+
+    if (topResults.length < 3) {
+      container.innerHTML += `<p class="font-serif text-ink/60 text-center mt-4">Fewer matches than expected. Consider retaking the assessment with different answers to explore more options.</p>`;
+    }
+  }
+</script>

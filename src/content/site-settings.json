@@ -1,0 +1,21 @@
+{
+  "siteName": "howtomakemoney.com",
+  "siteUrl": "https://howtomakemoney.com",
+  "defaultTitle": "Honest, Tailored Income Guidance",
+  "defaultDescription": "Discover realistic ways to make money based on your time, budget, skills, and location. Take the assessment, explore detailed guides, and build an action plan that fits your life.",
+  "primaryCtaLabel": "Start the Assessment",
+  "secondaryCtaLabel": "Browse Guides",
+  "newsletterHeading": "Get your custom action plan.",
+  "newsletterDescription": "Join the email list for a tailored action plan, practical follow-ups, and carefully selected resources related to the income paths you explore.",
+  "newsletterConsentLabel": "I agree to receive emails about money-making guides, action plans, and related resources. I understand I can unsubscribe at any time.",
+  "contactEmail": "hello@howtomakemoney.com",
+  "footerTagline": "Practical guidance for finding income paths that fit real life.",
+  "footerNav": [
+    { "label": "About Us", "href": "/about" },
+    { "label": "Guides", "href": "/guides" },
+    { "label": "Methodology", "href": "/methodology" },
+    { "label": "Contact", "href": "/contact" },
+    { "label": "Privacy Policy", "href": "/privacy-policy" },
+    { "label": "Terms", "href": "/terms" }
+  ]
+}

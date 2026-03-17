@@ -1,0 +1,35 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getContactPage, getSiteSettings } from '../lib/content';
+const page = getContactPage();
+const settings = getSiteSettings();
+---
+
+<BaseLayout title={page.title || "Contact"} description="Have a question, correction, or suggestion? Get in touch.">
+  <section class="pt-32 md:pt-40 pb-16 px-6">
+    <div class="max-w-3xl mx-auto text-center space-y-4">
+      <h1 class="font-sans font-medium text-4xl md:text-6xl text-ink tracking-tight">{page.title || "Contact"}</h1>
+      <p class="font-serif text-xl text-ink/70 leading-relaxed">{page.intro || "Have a question, correction, or suggestion?"}</p>
+    </div>
+  </section>
+  <section class="px-6 pb-24 md:pb-32">
+    <div class="max-w-xl mx-auto">
+      <form class="space-y-6 bg-white/80 border border-ink/5 rounded-3xl p-8 md:p-10" data-netlify="true" name="contact" method="POST">
+        <div>
+          <label class="font-sans text-sm font-medium text-ink/70 mb-2 block" for="name">Name</label>
+          <input type="text" id="name" name="name" required class="w-full border border-ink/10 rounded-xl px-4 py-3 font-sans text-ink focus:outline-none focus:ring-2 focus:ring-coral" />
+        </div>
+        <div>
+          <label class="font-sans text-sm font-medium text-ink/70 mb-2 block" for="email">Email</label>
+          <input type="email" id="email" name="email" required class="w-full border border-ink/10 rounded-xl px-4 py-3 font-sans text-ink focus:outline-none focus:ring-2 focus:ring-coral" />
+        </div>
+        <div>
+          <label class="font-sans text-sm font-medium text-ink/70 mb-2 block" for="message">Message</label>
+          <textarea id="message" name="message" rows="5" required class="w-full border border-ink/10 rounded-xl px-4 py-3 font-sans text-ink focus:outline-none focus:ring-2 focus:ring-coral resize-y"></textarea>
+        </div>
+        <button type="submit" class="w-full bg-coral font-sans font-medium py-4 rounded-full text-white shadow-lg shadow-coral/20 hover:shadow-xl hover:-translate-y-0.5 transition-all">Send Message</button>
+      </form>
+      <p class="text-center mt-6 font-sans text-sm text-ink/50">You can also email us at <a href="mailto:{settings.contactEmail}" class="text-coral hover:underline">{settings.contactEmail}</a></p>
+    </div>
+  </section>
+</BaseLayout>

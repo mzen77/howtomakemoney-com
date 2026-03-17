@@ -1,0 +1,16 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getTermsPage, markdownToHtml } from '../lib/content';
+const page = getTermsPage();
+---
+
+<BaseLayout title={page.title || "Terms of Use"} description="Terms of use for howtomakemoney.com.">
+  <section class="pt-32 md:pt-40 pb-16 px-6">
+    <div class="max-w-3xl mx-auto text-center">
+      <h1 class="font-sans font-medium text-4xl md:text-5xl text-ink tracking-tight">{page.title || "Terms of Use"}</h1>
+    </div>
+  </section>
+  <section class="px-6 pb-24 md:pb-32">
+    <div class="max-w-3xl mx-auto prose-custom" set:html={markdownToHtml(page.body || '')} />
+  </section>
+</BaseLayout>

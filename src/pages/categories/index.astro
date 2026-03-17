@@ -1,0 +1,31 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CategoryCard from '../../components/CategoryCard.astro';
+import { getAllCategories } from '../../lib/content';
+
+const allCategories = getAllCategories();
+const jsonLd = { "@context": "https://schema.org", "@type": "CollectionPage", "name": "Browse by Income Path Type", "url": "https://howtomakemoney.com/categories" };
+---
+
+<BaseLayout title="Categories" description="Browse money-making methods by broad path type — online, offline, local, and flexible income options." jsonLd={jsonLd}>
+  <section class="pt-32 md:pt-40 pb-16 md:pb-24 px-6 text-center">
+    <div class="max-w-3xl mx-auto space-y-6">
+      <h1 class="font-sans font-medium text-4xl md:text-6xl text-ink tracking-tight">Browse by income path type</h1>
+      <p class="font-serif text-xl md:text-2xl text-ink/70 leading-relaxed max-w-2xl mx-auto">If you would rather explore by broad path type first, start here. Categories help you compare online, offline, local, and flexible income options.</p>
+    </div>
+  </section>
+  <section class="px-6 pb-24 md:pb-32">
+    <div class="max-w-5xl mx-auto space-y-8">
+      {allCategories.map((cat: any, i: number) => (
+        <CategoryCard title={cat.title} slug={cat.slug} description={cat.description} icon={cat.icon} variant={i % 2 === 0 ? 'coral' : 'cyan'} />
+      ))}
+    </div>
+  </section>
+  <section class="px-6 pb-24 md:pb-32">
+    <div class="max-w-3xl mx-auto text-center bg-white/80 backdrop-blur-sm border border-ink/5 rounded-3xl p-10 md:p-16">
+      <h2 class="font-sans font-medium text-3xl text-ink tracking-tight mb-4">Want personalized results?</h2>
+      <p class="font-serif text-xl text-ink/70 mb-8">Take the assessment for a recommendation shortlist tailored to your specific situation.</p>
+      <a href="/assessment" class="bg-coral inline-block font-sans font-medium text-lg px-8 py-4 rounded-full shadow-lg shadow-coral/20 text-white hover:shadow-xl hover:-translate-y-0.5 transition-all">Take the Assessment</a>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,78 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import GuideCard from '../../components/GuideCard.astro';
+import { getAllGuides, getAllCategories } from '../../lib/content';
+
+const allGuides = getAllGuides();
+const allCategories = getAllCategories();
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "Money-Making Guides",
+  "description": "Browse long-form guides that explore money-making methods through the lens of time, startup cost, location, skill level, and sustainability.",
+  "url": "https://howtomakemoney.com/guides"
+};
+---
+
+<BaseLayout title="Guides" description="Browse long-form guides that explore money-making methods through the lens of time, startup cost, location, skill level, and sustainability." jsonLd={jsonLd}>
+  <section class="pt-32 md:pt-40 pb-16 md:pb-24 px-6 text-center">
+    <div class="max-w-3xl mx-auto space-y-6">
+      <h1 class="font-sans font-medium text-4xl md:text-6xl text-ink tracking-tight">Money-making guides built around real constraints</h1>
+      <p class="font-serif text-xl md:text-2xl text-ink/70 leading-relaxed max-w-2xl mx-auto">Browse long-form guides that explore money-making methods through the lens of time, startup cost, location, skill level, and sustainability.</p>
+    </div>
+  </section>
+
+  <section class="px-6 pb-8">
+    <div class="max-w-6xl mx-auto">
+      <div class="flex flex-wrap justify-center gap-3" id="guide-filters">
+        <button data-filter="all" class="filter-btn active px-5 py-2.5 rounded-full border border-ink/10 font-sans font-medium text-sm transition-all bg-ink text-canvas">All Guides</button>
+        {allCategories.map((cat: any) => (
+          <button data-filter={cat.slug} class="filter-btn px-5 py-2.5 rounded-full border border-ink/10 font-sans font-medium text-sm transition-all hover:border-coral/30 hover:text-coral bg-white/80 text-ink/70">{cat.shortLabel}</button>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="px-6 pb-24 md:pb-32">
+    <div class="max-w-6xl mx-auto">
+      <div class="grid md:grid-cols-2 gap-8" id="guide-grid">
+        {allGuides.map((guide: any) => (
+          <div class="guide-item" data-category={guide.category}>
+            <GuideCard title={guide.title} slug={guide.slug} excerpt={guide.excerpt} readTime={guide.readTime} />
+          </div>
+        ))}
+      </div>
+      <div id="no-results" class="hidden text-center py-16">
+        <p class="font-serif text-xl text-ink/60">No guides found in this category yet.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="px-6 pb-24 md:pb-32">
+    <div class="max-w-3xl mx-auto text-center bg-white/80 backdrop-blur-sm border border-ink/5 rounded-3xl p-10 md:p-16">
+      <h2 class="font-sans font-medium text-3xl text-ink tracking-tight mb-4">Not sure where to start?</h2>
+      <p class="font-serif text-xl text-ink/70 leading-relaxed mb-8">Take the assessment to get personalized recommendations based on your time, budget, skills, and goals.</p>
+      <a href="/assessment" class="bg-coral inline-block font-sans font-medium text-lg px-8 py-4 rounded-full shadow-lg shadow-coral/20 hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300 text-white">Take the Assessment</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const buttons = document.querySelectorAll('.filter-btn');
+  const items = document.querySelectorAll('.guide-item');
+  const noResults = document.getElementById('no-results');
+  buttons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const filter = btn.getAttribute('data-filter');
+      buttons.forEach(b => { b.classList.remove('active','bg-ink','text-canvas'); b.classList.add('bg-white/80','text-ink/70'); });
+      btn.classList.add('active','bg-ink','text-canvas'); btn.classList.remove('bg-white/80','text-ink/70');
+      let count = 0;
+      items.forEach(item => {
+        const el = item as HTMLElement;
+        if (filter === 'all' || el.dataset.category === filter) { el.style.display = ''; count++; } else { el.style.display = 'none'; }
+      });
+      if (noResults) noResults.style.display = count === 0 ? 'block' : 'none';
+    });
+  });
+</script>

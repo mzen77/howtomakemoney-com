@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getAboutPage, markdownToHtml } from '../lib/content';
+const page = getAboutPage();
+---
+
+<BaseLayout title={page.title || "About"} description="About howtomakemoney.com — a content-first site helping people sort through money-making options more realistically.">
+  <section class="pt-32 md:pt-40 pb-16 px-6">
+    <div class="max-w-3xl mx-auto text-center">
+      <h1 class="font-sans font-medium text-4xl md:text-6xl text-ink tracking-tight">{page.title || "About howtomakemoney.com"}</h1>
+    </div>
+  </section>
+  <section class="px-6 pb-24 md:pb-32">
+    <div class="max-w-3xl mx-auto prose-custom" set:html={markdownToHtml(page.body || '')} />
+    <div class="max-w-3xl mx-auto text-center mt-16">
+      <a href="/guides" class="text-ink font-sans font-medium px-6 py-3 border border-ink/10 rounded-full hover:border-coral hover:text-coral transition-colors inline-block">Browse Guides</a>
+    </div>
+  </section>
+</BaseLayout>

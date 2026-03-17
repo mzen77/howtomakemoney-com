@@ -1,0 +1,26 @@
+{
+  "title": "Task-Based Gig Work",
+  "summary": "Complete individual tasks or short-term jobs through gig platforms, covering deliveries, errands, handyman work, moving help, or digital micro-tasks.",
+  "category": "flexible-side-income",
+  "format": "offline",
+  "timeToFirstIncome": "same_week",
+  "startupCost": "none",
+  "skillLevel": "beginner",
+  "locationFlexibility": "urban_biased",
+  "physicalDemand": "moderate",
+  "riskLevel": "low",
+  "incomeType": "side_income",
+  "bestFor": [
+    "People who need income quickly with minimal setup",
+    "Those with flexible or irregular schedules"
+  ],
+  "notIdealFor": [
+    "Anyone looking for stable long-term income growth",
+    "People in rural areas with limited gig platform coverage"
+  ],
+  "whyItWorks": "Gig work produces fast results because platforms handle customer acquisition and payment. The tradeoff is limited earning potential per hour and minimal long-term asset building. It works best as a bridge income or schedule-flexible supplement.",
+  "gettingStarted": "Sign up for one or two gig platforms relevant to your area and transportation situation. Complete a few tasks to understand the workflow and pay structure. Track your actual hourly earnings after expenses to decide whether to continue.",
+  "affiliateNote": "Optional future affiliate opportunities may include vehicle maintenance, delivery gear, or financial tracking tools.",
+  "relatedGuide": "low-cost-ways-to-start-earning-with-10-hours-a-week",
+  "featured": false
+}

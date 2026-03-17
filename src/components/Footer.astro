@@ -1,0 +1,47 @@
+---
+import { getSiteSettings } from '../lib/content';
+const siteSettings = getSiteSettings();
+---
+
+<footer class="bg-ink text-canvas py-24 px-6 rounded-t-[3rem] md:rounded-t-[5rem] relative overflow-hidden" id="newsletter">
+  <div class="max-w-4xl mx-auto relative z-10 text-center space-y-12">
+
+    <div class="space-y-6">
+      <h2 class="font-sans font-medium text-4xl md:text-5xl tracking-tight">{siteSettings.newsletterHeading}</h2>
+      <p class="font-serif text-xl md:text-2xl text-canvas/70 italic">{siteSettings.newsletterDescription}</p>
+    </div>
+
+    <form class="max-w-md mx-auto space-y-4" data-netlify="true" name="newsletter" method="POST">
+      <div class="flex flex-col sm:flex-row gap-3">
+        <input
+          type="email"
+          name="email"
+          placeholder="Your best email address"
+          required
+          class="w-full border rounded-full px-6 py-4 text-ink placeholder:text-ink/40 focus:outline-none focus:ring-2 focus:ring-coral transition-all bg-white border-transparent"
+        />
+        <button type="submit" class="bg-coral px-8 py-4 rounded-full font-sans font-medium hover:text-coral transition-all text-white hover:bg-white whitespace-nowrap">
+          Send My Plan
+        </button>
+      </div>
+      <label class="flex items-start gap-3 text-left cursor-pointer">
+        <input type="checkbox" name="consent" required class="mt-1.5 shrink-0 accent-coral" />
+        <span class="text-xs text-canvas/50 font-sans leading-relaxed">{siteSettings.newsletterConsentLabel}</span>
+      </label>
+    </form>
+
+    <div class="pt-16 border-t flex flex-col md:flex-row justify-between items-center gap-8 border-white/10">
+      <a href="/" class="font-serif italic text-2xl font-medium tracking-tight">howtomakemoney.com</a>
+
+      <div class="flex flex-wrap justify-center gap-8 font-sans text-sm tracking-wide text-canvas/60">
+        {siteSettings.footerNav.map((item: { label: string; href: string }) => (
+          <a href={item.href} class="transition-colors hover:text-white">{item.label}</a>
+        ))}
+      </div>
+    </div>
+
+    <p class="text-xs text-canvas/40 font-sans mt-12">
+      &copy; {new Date().getFullYear()} howtomakemoney.com. Honest guidance. Not financial advice.
+    </p>
+  </div>
+</footer>

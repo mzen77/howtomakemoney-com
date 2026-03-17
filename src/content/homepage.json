@@ -1,0 +1,64 @@
+{
+  "heroEyebrow": "Personalized pathway finder",
+  "heroTitle": "Realistic income. Tailored to you.",
+  "heroDescription": "Discover the best ways to make money based on your time, skills, starting budget, and real-world constraints. Take a guided assessment, see your best-fit options, and move forward with a clearer plan.",
+  "heroPrimaryCta": "Start the Assessment",
+  "heroSecondaryCta": "Browse Guides",
+  "problemHeading": "The Problem",
+  "problemBody": "Generic money-making advice rarely works because it ignores your reality. The right path depends on how much time you have, what you can spend, what you're good at, and whether your local situation creates limits or opportunities.",
+  "solutionHeading": "The Solution",
+  "solutionBody": "We match you with paths that fit your actual life. Instead of pushing the same list to everyone, the site highlights methods that align with your inputs and explains why they were recommended.",
+  "criteriaHeading": "We find the right fit based on...",
+  "criteriaItems": [
+    {
+      "title": "Time Available",
+      "description": "Whether you have a few spare hours, consistent evenings, or room to build something larger.",
+      "icon": "clock"
+    },
+    {
+      "title": "Starting Capital",
+      "description": "From no-cost options to methods that need some upfront investment.",
+      "icon": "wallet"
+    },
+    {
+      "title": "Existing Skills",
+      "description": "Your experience level affects which paths are realistic now versus later.",
+      "icon": "star"
+    },
+    {
+      "title": "Location & Logistics",
+      "description": "Some methods work anywhere; others depend on local demand, transport, or community access.",
+      "icon": "map"
+    }
+  ],
+  "roadmapHeading": "A personalized roadmap.",
+  "roadmapSteps": [
+    {
+      "stepLabel": "Step 1",
+      "title": "Answer a few practical questions",
+      "description": "Tell us about your available time, budget, preferences, and constraints."
+    },
+    {
+      "stepLabel": "Step 2",
+      "title": "See your best-fit methods",
+      "description": "Get a shortlist of realistic options ranked by fit, not hype."
+    },
+    {
+      "stepLabel": "Step 3",
+      "title": "Follow a guide and next-step plan",
+      "description": "Use the linked guide to understand tradeoffs, setup steps, and what to do first."
+    }
+  ],
+  "featuredGuideHeading": "Featured Guides & Insights",
+  "featuredGuideSlugs": [
+    "best-ways-to-make-money-in-a-small-town",
+    "low-cost-ways-to-start-earning-with-10-hours-a-week",
+    "online-vs-offline-income-what-fits-you-best",
+    "how-to-choose-a-side-hustle-youll-actually-stick-with"
+  ],
+  "categoryHeading": "Explore Core Categories",
+  "featuredCategorySlugs": [
+    "digital-remote-methods",
+    "offline-local-methods"
+  ]
+}

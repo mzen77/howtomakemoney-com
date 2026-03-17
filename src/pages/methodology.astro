@@ -1,0 +1,50 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import { getMethodologyPage, markdownToHtml } from '../lib/content';
+const page = getMethodologyPage();
+---
+
+<BaseLayout title={page.title || "How We Evaluate Methods"} description="Learn how we evaluate and match money-making methods to your constraints.">
+  <section class="pt-32 md:pt-40 pb-16 px-6">
+    <div class="max-w-3xl mx-auto space-y-6 text-center">
+      <h1 class="font-sans font-medium text-4xl md:text-6xl text-ink tracking-tight">{page.title || "How We Evaluate Methods"}</h1>
+      <p class="font-serif text-xl text-ink/70 leading-relaxed">{page.intro || "Every method on this site is assessed against practical constraints, not hype."}</p>
+    </div>
+  </section>
+
+  {page.criteria && Array.isArray(page.criteria) && page.criteria.length > 0 && (
+    <section class="px-6 pb-16">
+      <div class="max-w-3xl mx-auto">
+        <h2 class="font-sans font-medium text-2xl text-ink mb-8">Evaluation Criteria</h2>
+        <div class="space-y-6">
+          {page.criteria.map((c: any) => (
+            <div class="bg-white/80 border border-ink/5 rounded-2xl p-6">
+              <h3 class="font-sans font-medium text-lg text-ink mb-2">{c.name}</h3>
+              <p class="font-serif text-ink/70 mb-2">{c.description}</p>
+              <p class="font-sans text-sm text-ink/50 italic">{c.weightNote}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="px-6 pb-16">
+    <div class="max-w-3xl mx-auto prose-custom" set:html={markdownToHtml(page.body || '')} />
+  </section>
+
+  {page.disclaimer && (
+    <section class="px-6 pb-16">
+      <div class="max-w-3xl mx-auto p-6 bg-neutral rounded-2xl border border-ink/5">
+        <p class="font-sans text-sm text-ink/60 leading-relaxed">{page.disclaimer}</p>
+      </div>
+    </section>
+  )}
+
+  <section class="px-6 pb-24 md:pb-32">
+    <div class="max-w-3xl mx-auto text-center">
+      <a href="/assessment" class="bg-coral inline-block font-sans font-medium text-lg px-8 py-4 rounded-full text-white shadow-lg shadow-coral/20 hover:shadow-xl hover:-translate-y-0.5 transition-all">Try the Assessment</a>
+    </div>
+  </section>
+</BaseLayout>
